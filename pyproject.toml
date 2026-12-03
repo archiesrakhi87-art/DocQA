@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docqa"
+version = "0.1.0"
+description = "Citation-grounded RAG over technical docs with hybrid retrieval and a reproducible evaluation harness"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.0",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# Stronger dense retriever. Needs to download a model from Hugging Face on first use.
+dense = ["sentence-transformers>=3.0"]
+app = ["streamlit>=1.36"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+docqa = "docqa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
