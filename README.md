@@ -1,5 +1,7 @@
 # docqa: citation-grounded RAG with a reproducible eval harness
 
+Built by **Archna Kumari** (Chennai, India), AI automation and GenAI solutions developer.
+
 Ask questions about the FastAPI documentation and get answers that cite the exact passages they came from.
 
 **The point is the measurement, not the chat box.** Most RAG demos show one good answer. This project asks
@@ -20,6 +22,12 @@ docs (markdown) -> heading-aware chunks -> BM25 + dense index -> RRF fusion -> t
                                                 |
                       citations validated (hallucinated ids flagged) -> LLM judge (correct / faithful)
 ```
+
+## Try it
+
+* **Code:** this repository (Python package in `src/docqa`, evaluation in `eval/`, tests in `tests/`).
+* **Browser demo:** `demo/index.html` is a static page. Search runs in the browser with BM25 over the 735 chunks in `demo/chunks.json`, and you can open it locally (`cd demo && python -m http.server`, then visit http://localhost:8000). The Claude-written answers use Claude's in-browser API, so they work when the page runs as a Claude artifact; elsewhere the page still shows the retrieved passages.
+* **Run it yourself:** see Quickstart below.
 
 ## What's in it
 
@@ -82,7 +90,7 @@ Retrieval, offline `lsa` embedder, 735 chunks, 32 answerable questions (`eval/re
 **Reading this honestly:** with the weak LSA dense model, hybrid does *not* beat BM25 here. Fusion only helps
 when both rankers are reasonably good. With 32 questions, differences of a few points are within noise.
 
-> **TODO (fill in from your own runs, do not copy numbers you didn't measure):**
+> **Not measured yet (next runs):**
 > 1. `python eval/run_retrieval_eval.py --embedder BAAI/bge-small-en-v1.5 --rerank cross-encoder` (adds neural-dense, hybrid, and reranked rows).
 > 2. `python eval/run_retrieval_eval.py --rerank claude` and compare it with the cross-encoder.
 > 3. `python eval/run_answer_eval.py` for `bm25` / `hybrid` and report correct / faithful / abstain / invalid-citation rates.
@@ -99,7 +107,7 @@ when both rankers are reasonably good. With 32 questions, differences of a few p
 * The browser demo runs BM25 only (no dense or reranking); it exists to show the interaction and citation checking.
 * `embedder.pkl` is a pickle: only load indexes you built yourself.
 
-## Roadmap ideas (each is a resume bullet if you measure it)
+## Roadmap
 
 1. Measure the two rerankers (above) and report the nDCG@10 / MRR change and the added latency.
 2. Chunk-size / overlap ablation (the evidence-span labels make this free).
